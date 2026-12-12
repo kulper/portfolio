@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="AI 应用开发作品集。了解深中通道智能日报助手如何将历史告警转化为可追溯的值班问答、图表和日报。">
+  <title>AI 应用开发作品集 · 深中通道智能日报助手</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="demo.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>开发作品集</a>
+      <nav aria-label="主导航">
+        <a href="#work">项目</a>
+        <a href="#demo">演示</a>
+        <a href="#architecture">实现</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro wrap" aria-labelledby="intro-title">
+      <div class="eyebrow">作品集 <span aria-hidden="true">/</span> PORTFOLIO</div>
+      <h1 id="intro-title">AI 应用<span>开发作品集</span></h1>
+      <p>从数据接入、智能检索到交互交付，构建可核查的 AI 应用。</p>
+    </section>
+
+    <article id="work" class="wrap" aria-labelledby="work-title">
+      <div class="section-label"><span>精选项目</span><span lang="en">FEATURED PROJECT</span></div>
+      <div class="project">
+        <div class="project-copy">
+          <p class="eyebrow">交通运维 · 智能助手</p>
+          <h2 id="work-title">深中通道<br>智能日报助手</h2>
+          <p class="project-summary">面向交通场景与设备运维值班人员，将历史告警汇总为可追溯的问答、趋势图和结构化日报，帮助交接班快速核对重点情况。</p>
+          <ul class="chips" aria-label="项目技术">
+            <li>Python</li><li>LangChain</li><li>中文 RAG</li><li>SQLite</li><li>SSE</li>
+          </ul>
+          <a class="button" href="#demo">体验项目演示<span aria-hidden="true" class="button-mark"></span></a>
+        </div>
+        <figure class="project-figure">
+          <div class="photo">
+            <div class="photo-fallback" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Shenzhen-Zhongshan_Link_2025.06.jpg" alt="从伶仃洋水面望向深中通道大桥与人工岛" width="2400" height="1350" referrerpolicy="no-referrer" fetchpriority="high">
+            <span class="photo-coordinate" lang="en">SHENZHEN–ZHONGSHAN LINK</span>
+          </div>
+          <figcaption>深中通道 · 伶仃洋 <span><a href="https://commons.wikimedia.org/wiki/File:Shenzhen-Zhongshan_Link_2025.06.jpg">Shujianyang</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 裁切展示</span></figcaption>
+        </figure>
+      </div>
+
+      <section id="demo" class="demo" aria-labelledby="demo-title">
+        <div class="section-label"><span>交互演示</span><span lang="en">INTERACTIVE DEMO</span></div>
+        <div class="section-heading">
+          <h2 id="demo-title">从告警到值班日报</h2>
+          <p>选择一个典型任务，查看同一批示例告警如何变成问答、日报或趋势图。</p>
+        </div>
+        <div class="console">
+          <div class="console-bar"><span><i aria-hidden="true"></i> 值班工作台</span><span class="demo-label">静态演示 · 虚构数据</span></div>
+          <div class="console-body">
+            <aside class="console-side" aria-label="演示任务">
+              <p>选择任务</p>
+              <div class="tablist" role="tablist" aria-label="示例任务" aria-orientation="vertical">
+                <button type="button" id="tab-qa" role="tab" aria-selected="false" aria-controls="panel-qa" tabindex="-1">历史告警问答</button>
+                <button type="button" id="tab-report" role="tab" aria-selected="true" aria-controls="panel-report">生成值班日报</button>
+                <button type="button" id="tab-trend" role="tab" aria-selected="false" aria-controls="panel-trend" tabindex="-1">查看告警趋势</button>
+              </div>
+            </aside>
+            <div class="console-result">
+              <section id="panel-qa" role="tabpanel" aria-labelledby="tab-qa" tabindex="0" hidden>
+                <p class="prompt"><span>提问</span>“今天哪些时段出现过设备离线？”</p>
+                <h3>设备离线告警分布</h3>
+                <p>演示日共出现 4 条设备离线告警。08:00–09:00 有 2 条，10:00–11:00 和 11:00–12:00 各有 1 条。可以从最密集的 08:00–09:00 开始核对。</p>
+                <details><summary>查看示例依据</summary><p>示例告警表的第 1、2、7、9 行记录了设备离线告警。</p></details>
+              </section>
+              <section id="panel-report" role="tabpanel" aria-labelledby="tab-report" tabindex="0">
+                <p class="prompt"><span>提问</span>“生成今天的值班日报，重点关注设备离线和交接事项。”</p>
+                <div class="report-title"><h3>运维值班日报</h3><span>示例窗口 08:00–12:00</span></div>
+                <dl class="report">
+                  <div><dt>当日概况</dt><dd>示例窗口共记录 9 条告警，其中设备离线 4 条。</dd></div>
+                  <div><dt>重点情况</dt><dd>08:00–09:00 的设备离线告警占当日同类记录的一半。</dd></div>
+                  <div><dt>值班建议</dt><dd>交班前优先核对离线设备的当前状态，交接时注明待确认事项。</dd></div>
+                </dl>
+                <details>
+                  <summary>查看示例统计与来源</summary>
+                  <p>示例告警表共 9 行，逐条计数。恢复状态未提供。</p>
+                  <table class="source-table" aria-label="虚构告警记录">
+                    <thead><tr><th scope="col">行号</th><th scope="col">时间</th><th scope="col">告警类型</th></tr></thead>
+                    <tbody>
+                      <tr><td>1</td><td>08:12</td><td>设备离线</td></tr>
+                      <tr><td>2</td><td>08:19</td><td>设备离线</td></tr>
+                      <tr><td>3</td><td>08:31</td><td>信号中断</td></tr>
+                      <tr><td>4</td><td>08:46</td><td>通信超时</td></tr>
+                      <tr><td>5</td><td>09:08</td><td>通信超时</td></tr>
+                      <tr><td>6</td><td>09:43</td><td>信号中断</td></tr>
+                      <tr><td>7</td><td>10:17</td><td>设备离线</td></tr>
+                      <tr><td>8</td><td>10:39</td><td>通信超时</td></tr>
+                      <tr><td>9</td><td>11:09</td><td>设备离线</td></tr>
+                    </tbody>
+                  </table>
+                </details>
+              </section>
+              <section id="panel-trend" role="tabpanel" aria-labelledby="tab-trend" tabindex="0" hidden>
+                <p class="prompt"><span>提问</span>“画出今天每小时的告警趋势。”</p>
+                <h3>每小时告警趋势</h3>
+                <p class="chart-meta">单位：条 · 示例窗口 08:00–12:00 · 按发生时间逐条统计</p>
+                <ul class="chart" aria-label="示例告警按小时分布">
+                  <li><span>08:00</span><i style="--count:100%" aria-hidden="true"></i><strong>4</strong></li>
+                  <li><span>09:00</span><i style="--count:50%" aria-hidden="true"></i><strong>2</strong></li>
+                  <li><span>10:00</span><i style="--count:50%" aria-hidden="true"></i><strong>2</strong></li>
+                  <li><span>11:00</span><i style="--count:25%" aria-hidden="true"></i><strong>1</strong></li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="architecture" aria-labelledby="architecture-title">
+        <div class="section-label"><span>技术实现</span><span lang="en">ENGINEERING</span></div>
+        <div class="section-heading">
+          <h2 id="architecture-title">让答案可以回到证据</h2>
+          <p>沿着数据接入、证据检索和输出校验的链路，把日报中的数字与原始记录对应起来。</p>
+        </div>
+        <div class="pipeline">
+          <section><p class="eyebrow" lang="en">INGEST</p><h3>导入与追溯</h3><p>标准化 Excel 历史告警，保留原始字段、工作表、行号与文件哈希。</p></section>
+          <section><p class="eyebrow" lang="en">RETRIEVE</p><h3>混合检索</h3><p>按日期和业务过滤，结合 BGE 向量与 BM25 检索，用 RRF 融合排序。计数来自全量结构化记录。</p></section>
+          <section><p class="eyebrow" lang="en">VERIFY</p><h3>生成与校验</h3><p>LangChain 组织生成流程，经 SSE 返回草稿，再校验引用与数字。模型不可用时回退到统计日报。</p></section>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer wrap"><span>AI 应用开发作品集</span><a href="#top">返回顶部</a></footer>
+</body>
+</html>
